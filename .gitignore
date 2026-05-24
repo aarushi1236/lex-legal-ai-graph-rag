@@ -1,0 +1,33 @@
+# Environment files - never commit these
+.env
+*.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+venv/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+.next/
+
+# Docker volumes
+neo4j_data/
+neo4j_logs/
+
+# Preload docs (optional - remove if you want to commit them)
+backend/preload_docs/
+
+# Kaggle downloads
+kaggle_download/
+kaggle_raw/
+cuad_raw/
+cuad.zip
+
+# OS
+.DS_Store
+Thumbs.db

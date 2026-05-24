@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink-50:  #f0f0ee;
+  --ink-100: #d9d9d5;
+  --ink-800: #1a1a16;
+  --ink-900: #0d0d0b;
+  --gold:    #d4a820;
+  --gold-light: #f0c842;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  background: #0d0d0b;
+  color: #d9d9d5;
+  margin: 0;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #1a1a16; }
+::-webkit-scrollbar-thumb { background: #404033; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #666659; }
+
+/* Streaming cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.streaming-cursor::after {
+  content: '▍';
+  animation: blink 0.8s infinite;
+  color: var(--gold);
+  margin-left: 2px;
+}
+
+/* Gold shimmer on logo */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.gold-shimmer {
+  background: linear-gradient(90deg, #b08a12 0%, #f0c842 40%, #f5d98a 60%, #b08a12 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+/* Legal document prose */
+.legal-prose { line-height: 1.8; }
+.legal-prose p { margin-bottom: 1em; }
+.legal-prose strong { color: #f0c842; }
+
+/* Fade-in */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.3s ease forwards; }
+
+/* Citation badge */
+.cite-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  background: rgba(212, 168, 32, 0.12);
+  border: 1px solid rgba(212, 168, 32, 0.3);
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-family: 'IBM Plex Mono', monospace;
+  color: #f0c842;
+  vertical-align: middle;
+}
